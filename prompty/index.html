@@ -4,54 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Готовые промпты — маркетплейс для ИИ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#fbf6f1;--card:#fff;--ink:#2b2230;--mute:#85798c;--acc:#7c4dff;--acc2:#ff6b9d;--line:#eee4ea;--ok:#1f9d6b}
+:root{--ink:#1c1b22;--mute:#7b7885;--bg:#fff;--line:#eeecf3;--acc:#1c1b22}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#e9e2ee}
-body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);display:flex;justify-content:center}
-#app{width:100%;max-width:460px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:40px}
-header{padding:22px 18px 8px}
-.hello{font-size:13px;color:var(--mute)}
-h1{font-size:25px;line-height:1.15;margin:4px 0 6px;font-weight:800}
-h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:14px;color:var(--mute);line-height:1.4}
-.search{margin:14px 18px 4px;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px}
-.search input{border:0;outline:0;flex:1;font-size:15px;padding:13px 6px;background:transparent;color:var(--ink);min-width:0}
-.steps{display:flex;gap:8px;margin:14px 18px 6px}
-.step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-size:12px;line-height:1.3;color:var(--mute)}
-.step b{display:block;font-size:20px;margin-bottom:2px}
-.sect{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:20px 18px 10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}
-.cat{border:0;text-align:left;font:inherit;color:#fff;border-radius:20px;padding:16px 14px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(60,30,90,.12);transition:transform .12s}
-.cat:active{transform:scale(.97)}
-.cat .ic{font-size:38px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
-.cat .nm{font-weight:800;font-size:16px;line-height:1.15}
-.cat .ct{font-size:12px;opacity:.9;margin-top:3px}
-.cat::after{content:"";position:absolute;right:-24px;top:-24px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.18)}
-.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;margin:16px 18px 0}
-.chead{margin:14px 18px 4px}
-.chead h2{margin:0;font-size:22px}
-.chead p{margin:3px 0 0;font-size:13px;color:var(--mute)}
-.tip{margin:10px 18px 0;background:#fff7e6;border:1px solid #f3dfb2;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.4;color:#6b4a0e}
-/* плитки-промпты */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 12px rgba(60,30,90,.07)}
-.pic{height:132px;display:grid;place-items:center;position:relative;color:#fff}
-.pic .big{font-size:58px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.2))}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:rgba(255,255,255,.92);color:#5b3bb5}
-.badge.free{left:auto;right:8px;background:#fff1d6;color:#a8670a}
-.tt{padding:10px 11px 4px;font-weight:800;font-size:14.5px;line-height:1.2}
-.dd{padding:0 11px;font-size:12px;color:var(--mute);line-height:1.3;flex:1}
-.copy{margin:10px 10px 11px;border:0;border-radius:12px;padding:11px 6px;font:inherit;font-weight:700;font-size:13.5px;color:#fff;background:linear-gradient(90deg,var(--acc),var(--acc2));cursor:pointer}
-.copy.done{background:var(--ok)}
-.empty{padding:30px 18px;text-align:center;color:var(--mute);grid-column:1/-1}
-.foot{margin:24px 18px 0;font-size:12px;color:var(--mute);text-align:center;line-height:1.45}
+html,body{margin:0;background:#f1eff5}
+body{font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);display:flex;justify-content:center}
+#app{width:100%;max-width:460px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:96px}
+h1{font-size:30px;line-height:1.08;margin:0;font-weight:900;letter-spacing:-.02em;text-align:center}
+.top{padding:26px 18px 6px;text-align:center}
+.sub{font-size:15px;color:var(--mute);margin-top:8px;line-height:1.35}
+.circles{display:flex;gap:10px;overflow-x:auto;padding:18px 16px 14px;scroll-snap-type:x proximity;scrollbar-width:none}
+.circles::-webkit-scrollbar{display:none}
+.cc{flex:0 0 auto;width:68px;text-align:center;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;scroll-snap-align:start;padding:0}
+.cc .ci{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;margin:0 auto 6px;box-shadow:0 4px 12px rgba(40,30,70,.12);border:3px solid #fff;outline:2px solid transparent}
+.cc.on .ci{outline-color:#1c1b22}
+.cc span{font-size:11.5px;line-height:1.15;display:block;font-weight:600}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 0}
+.card{border-radius:26px;padding:14px 14px 12px;min-height:222px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.card .hd{display:flex;align-items:center;gap:7px;font-weight:800;font-size:15px;padding-right:34px}
+.card .dot{width:22px;height:22px;border-radius:50%;background:#1c1b22;color:#fff;display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+.card .tx{font-size:16px;line-height:1.22;margin-top:9px;font-weight:500;max-width:92%}
+.card .art{position:absolute;right:-6px;bottom:30px;font-size:74px;transform:rotate(-8deg);filter:drop-shadow(0 8px 8px rgba(40,20,60,.25))}
+.fav{position:absolute;right:11px;top:11px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:15px;cursor:pointer;color:#9a95a5}
+.fav.on{color:#ff3b6b}
+.free{position:absolute;left:14px;bottom:56px;font-size:11px;font-weight:800;background:#fff;color:#a8670a;border-radius:20px;padding:3px 9px}
+.cp{margin-top:auto;position:relative;z-index:2;border:0;border-radius:15px;background:#1c1b22;color:#fff;font:inherit;font-weight:700;font-size:13.5px;padding:10px 12px;cursor:pointer;width:100%}
+.cp.done{background:#1f9d6b}
+.cp.lock{background:#fff;color:#1c1b22}
+.ph{position:absolute;left:14px;bottom:56px;font-size:11px;font-weight:700;color:rgba(28,27,34,.6)}
+.srch{margin:6px 16px 0;display:flex;align-items:center;background:#f4f2f8;border-radius:16px;padding:0 14px}
+.srch input{border:0;outline:0;flex:1;font-size:16px;padding:14px 8px;background:transparent;color:var(--ink);min-width:0}
+.hint{padding:10px 18px;color:var(--mute);font-size:13px;text-align:center}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:34px 10px;line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 4px}
+.st{background:#f6f4fa;border-radius:16px;text-align:center;padding:10px 4px;font-size:11px;line-height:1.2;font-weight:600}
+.st b{display:block;font-size:19px;margin-bottom:3px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+.nv{flex:1;border:0;background:none;font:inherit;color:#9a95a5;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;cursor:pointer;padding:4px 0}
+.nv .e{font-size:23px;filter:grayscale(1);opacity:.7}
+.nv.on{color:#1c1b22}.nv.on .e{filter:none;opacity:1}
+.box{margin:10px 16px;border-radius:26px;padding:20px;background:linear-gradient(160deg,#f1e9ff,#ffe4ef)}
+.box h2{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}
+.box p{margin:0 0 14px;font-size:14.5px;line-height:1.4;color:#3d3a47}
+.btn{display:block;width:100%;border:0;border-radius:17px;background:#1c1b22;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:15px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.ghost{background:#fff;color:#1c1b22;margin-top:8px;font-weight:700;font-size:14px}
+.ok{display:inline-block;background:#dff6e8;color:#12704a;font-weight:800;font-size:13px;padding:5px 12px;border-radius:20px;margin-bottom:10px}
+.list{margin:6px 16px;padding:0;list-style:none}
+.list li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.sheet{position:fixed;inset:0;background:rgba(20,15,35,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet .in{width:100%;max-width:460px;background:#fff;border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 6px;font-size:21px}.sheet p{margin:0 0 14px;color:var(--mute);font-size:14.5px;line-height:1.4}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#1c1b22;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div class="toast" id="toast"></div>
 <script>
+var BOT_URL="https://t.me/Marya_andreeva_Bot";
+var DEMO=true; /* true = в прототипе кнопка «Я оплатила» открывает доступ. На рабочей версии поставить false */
+var PRICE="990 ₽";
+var PAS={"photo": ["#f1e9ff", "#d8c8ff"], "ny": ["#ffe3df", "#ffc4bb"], "kids": ["#ffe4ef", "#ffc7dc"], "food": ["#fff4c6", "#ffe388"], "style": ["#d9f7ee", "#b4ebd8"], "fit": ["#dcf6de", "#bde8c2"], "home": ["#e0ebff", "#c2d6ff"], "blog": ["#f3e4ff", "#e1c8ff"]};
 var CATS=[
 {id:"photo",ic:"📸",nm:"Фотосессии",bg:"linear-gradient(135deg,#7c4dff,#b388ff)",d:"Красивые кадры из ваших фото"},
 {id:"ny",ic:"🎄",nm:"Новый год",bg:"linear-gradient(135deg,#d7263d,#ff7a59)",d:"Открытки, сказки, украшенный дом"},
@@ -120,46 +136,86 @@ var P=[
 {c:"blog",ic:"🗓️",bg:"linear-gradient(135deg,#4338ca,#818cf8)",t:"План постов на неделю",d:"Контент без ступора",x:mk({task:"контент-план для моего блога на неделю",asks:["о чём мой блог","кто моя аудитория и чем она живёт","что я продаю или хочу продвигать","как я обычно пишу: живо, строго, с юмором"],res:"7 идей постов. Для каждой: тема, цепляющий первый абзац и одно действие для читателя. Чередуй пользу, личные истории и мягкую продажу."})}
 ];
 
-var app=document.getElementById("app");
-var cat=function(id){return CATS.filter(function(c){return c.id===id})[0]};
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function tile(p){
-  var i=P.indexOf(p);
-  return '<div class="tile"><div class="pic" style="background:'+p.bg+'">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'')+'<span class="big">'+p.ic+'</span><span class="badge">'+(p.x.indexOf("прислать")>-1&&p.x.indexOf("Первым сообщением")>-1?"📷 с фото":"✍️ текст")+'</span>'+(p.free?'<span class="badge free">★ бесплатно</span>':'')+'</div><div class="tt">'+esc(p.t)+'</div><div class="dd">'+esc(p.d)+'</div><button class="copy" data-i="'+i+'">Скопировать промпт</button></div>';
+
+CATS.forEach(function(c){var p=PAS[c.id];c.bg=p;});
+var TG=window.Telegram&&window.Telegram.WebApp;
+if(TG){try{TG.ready();TG.expand()}catch(e){}}
+/* хранилище: в Телеграме — своё облачное хранилище пользователя, иначе память браузера */
+var mem={};
+function sget(k,cb){
+  if(TG&&TG.CloudStorage){try{TG.CloudStorage.getItem(k,function(e,v){cb(e?null:v)});return}catch(e){}}
+  try{cb(localStorage.getItem(k))}catch(e){cb(mem[k]||null)}
 }
-function home(q){
-  var h='<header><div class="hello">Привет! 👋</div><h1>Готовые промпты <span>на все случаи жизни</span></h1><div class="sub">Нажми «Скопировать», вставь в свой ИИ и отправь. Дальше ИИ сам всё спросит и сделает.</div></header>';
-  h+='<div class="search"><span>🔍</span><input id="q" placeholder="Поиск: открытка, меню, тренировки…" value="'+esc(q||"")+'"></div>';
-  h+='<div class="steps"><div class="step"><b>1️⃣</b>Скопируй промпт</div><div class="step"><b>2️⃣</b>Отправь его в ИИ</div><div class="step"><b>3️⃣</b>Ответь на вопросы</div><div class="step"><b>4️⃣</b>Получи результат</div></div>';
-  if(q){
-    var r=P.filter(function(p){return (p.t+" "+p.d).toLowerCase().indexOf(q.toLowerCase())>-1});
-    h+='<div class="sect">Найдено: '+r.length+'</div><div class="tiles">'+(r.length?r.map(tile).join(""):'<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>')+'</div>';
-  }else{
-    h+='<div class="sect">Разделы</div><div class="grid">'+CATS.map(function(c){var n=P.filter(function(p){return p.c===c.id}).length;return '<button class="cat" style="background:'+c.bg+'" data-c="'+c.id+'"><span class="ic">'+c.ic+'</span><span><div class="nm">'+c.nm+'</div><div class="ct">'+n+' промптов</div></span></button>'}).join("")+'</div>';
+function sset(k,v){
+  if(TG&&TG.CloudStorage){try{TG.CloudStorage.setItem(k,v);return}catch(e){}}
+  try{localStorage.setItem(k,v)}catch(e){mem[k]=v}
+}
+var favs=[],access=false,tab="all",cur="all",q="";
+function save(){sset("favs",JSON.stringify(favs));sset("access",access?"1":"0")}
+function load(done){sget("favs",function(v){try{favs=JSON.parse(v||"[]")}catch(e){favs=[]}sget("access",function(a){access=a==="1";done()})})}
+var app=document.getElementById("app"),toastEl=document.getElementById("toast"),tt;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function toast(t){toastEl.textContent=t;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("show")},1800)}
+function cat(id){return CATS.filter(function(c){return c.id===id})[0]}
+function withPhoto(p){return p.x.indexOf("Первым сообщением")>-1}
+function card(p){
+  var i=P.indexOf(p),c=cat(p.c),locked=!access&&!p.free,on=favs.indexOf(i)>-1;
+  return '<div class="card" style="background:linear-gradient(160deg,'+c.bg[0]+','+c.bg[1]+')"><button class="fav'+(on?' on':'')+'" data-f="'+i+'" aria-label="В избранное">'+(on?'♥':'♡')+'</button><div class="hd"><span class="dot">'+(withPhoto(p)?'📷':'✍️')+'</span><span>'+esc(p.t)+'</span></div><div class="tx">'+esc(p.d)+'</div><div class="art">'+p.ic+'</div>'+(p.free?'<div class="free">★ бесплатно</div>':'')+'<button class="cp'+(locked?' lock':'')+'" data-i="'+i+'">'+(locked?'🔒 Получить доступ':'Скопировать промпт')+'</button></div>';
+}
+function cards(list,emptyMsg){return '<div class="cards">'+(list.length?list.map(card).join(""):'<div class="empty">'+emptyMsg+'</div>')+'</div>'}
+function nav(){
+  var t=[["all","🏠","Все"],["search","🔍","Поиск"],["fav","♥","Избранное"],["me","🔑","Доступ"]];
+  return '<div class="nav">'+t.map(function(x){return '<button class="nv'+(tab===x[0]?' on':'')+'" data-t="'+x[0]+'"><span class="e">'+x[1]+'</span>'+x[2]+(x[0]==="fav"&&favs.length?' ('+favs.length+')':'')+'</button>'}).join("")+'</div>';
+}
+function render(){
+  var h="";
+  if(tab==="all"){
+    h+='<div class="top"><h1>Готовые промпты<br>для вашего ИИ</h1><div class="sub">Скопируйте, отправьте в ИИ-чат, ответьте на вопросы. Остальное он сделает сам.</div></div>';
+    h+='<div class="circles"><button class="cc'+(cur==="all"?' on':'')+'" data-c="all"><div class="ci" style="background:linear-gradient(160deg,#fff4c6,#ffd1e6)">✨</div><span>Все</span></button>'+CATS.map(function(c){return '<button class="cc'+(cur===c.id?' on':'')+'" data-c="'+c.id+'"><div class="ci" style="background:linear-gradient(160deg,'+c.bg[0]+','+c.bg[1]+')">'+c.ic+'</div><span>'+esc(c.nm)+'</span></button>'}).join("")+'</div>';
+    h+='<div class="steps"><div class="st"><b>1️⃣</b>Скопируй</div><div class="st"><b>2️⃣</b>Отправь в ИИ</div><div class="st"><b>3️⃣</b>Ответь на вопросы</div><div class="st"><b>4️⃣</b>Получи результат</div></div><div style="height:14px"></div>';
+    h+=cards(P.filter(function(p){return cur==="all"||p.c===cur}),"Здесь пока пусто");
   }
-  h+='<div class="foot">Работает в ChatGPT, Алисе AI, GigaChat и Gemini.<br>Просто вставьте и отправьте. Ничего придумывать не надо.</div>';
+  if(tab==="search"){
+    h+='<div class="top"><h1>Поиск</h1></div><div class="srch"><span>🔍</span><input id="q" placeholder="Например: открытка, меню, сказка" value="'+esc(q)+'"></div><div style="height:12px"></div><div id="sres"></div>';
+  }
+  if(tab==="fav"){
+    h+='<div class="top"><h1>Избранное</h1><div class="sub">Нажмите ♡ на любом промпте, чтобы сохранить его сюда</div></div><div style="height:12px"></div>'+cards(favs.map(function(i){return P[i]}).filter(Boolean),"Пока ничего не сохранено.<br>Нажмите ♡ на нужных промптах");
+  }
+  if(tab==="me"){
+    h+='<div class="top"><h1>Мой доступ</h1></div>';
+    if(access){
+      h+='<div class="box"><span class="ok">✓ Доступ открыт</span><h2>Все промпты ваши</h2><p>Копируйте любые, сохраняйте нужные в избранное. Новые промпты появятся здесь сами.</p></div>';
+    }else{
+      h+='<div class="box"><h2>Откройте все '+P.length+' промптов</h2><p>Сейчас доступны только бесплатные образцы (★). Оплатите доступ в боте, и всё откроется сразу.</p><a class="btn" href="'+BOT_URL+'">Получить доступ · '+PRICE+'</a>'+(DEMO?'<button class="btn ghost" id="demo">Демо: показать, как после оплаты</button>':'')+'</div>';
+    }
+    h+='<ul class="list"><li>💳 Оплата проходит в боте, ссылка на приложение придёт сразу после неё</li><li>♥ Избранное хранится у вас, откроется на любом устройстве</li><li>🆕 Новые промпты добавляются без дополнительной оплаты</li></ul>';
+  }
+  h+=nav();
   app.innerHTML=h;
-  var qi=document.getElementById("q");
-  qi.addEventListener("input",function(){var v=qi.value.trim();home(v);var n=document.getElementById("q");n.focus();n.setSelectionRange(n.value.length,n.value.length)});
+  if(tab==="search"){var qi=document.getElementById("q");function run(){q=qi.value.trim();var r=q?P.filter(function(p){return (p.t+" "+p.d).toLowerCase().indexOf(q.toLowerCase())>-1}):[];document.getElementById("sres").innerHTML=q?cards(r,"Ничего не нашлось. Попробуйте другое слово."):'<div class="hint">Введите слово: «сказка», «меню», «открытка», «подарок»</div>';bind()}qi.addEventListener("input",run);run()}
   bind();
 }
-function view(id){
-  var c=cat(id);var items=P.filter(function(p){return p.c===id});
-  app.innerHTML='<button class="back" id="bk">← Все разделы</button><div class="chead"><h2>'+c.ic+' '+c.nm+'</h2><p>'+c.d+'</p></div><div class="tip">Нажмите «Скопировать промпт» и отправьте его в ИИ-чат. Если нужно фото, ИИ сам попросит его прислать.</div><div class="sect">Выберите</div><div class="tiles">'+items.map(tile).join("")+'</div>';
-  document.getElementById("bk").onclick=function(){location.hash="";};
-  bind();window.scrollTo(0,0);
-}
 function bind(){
-  Array.prototype.forEach.call(app.querySelectorAll(".cat"),function(b){b.onclick=function(){location.hash=b.getAttribute("data-c")}});
-  Array.prototype.forEach.call(app.querySelectorAll(".copy"),function(b){b.onclick=function(){doCopy(P[+b.getAttribute("data-i")].x,b)}});
+  Array.prototype.forEach.call(app.querySelectorAll("[data-t]"),function(b){b.onclick=function(){tab=b.getAttribute("data-t");render();window.scrollTo(0,0)}});
+  Array.prototype.forEach.call(app.querySelectorAll("[data-c]"),function(b){b.onclick=function(){cur=b.getAttribute("data-c");render()}});
+  Array.prototype.forEach.call(app.querySelectorAll("[data-f]"),function(b){b.onclick=function(e){e.stopPropagation();var i=+b.getAttribute("data-f"),k=favs.indexOf(i);if(k>-1){favs.splice(k,1);toast("Убрано из избранного")}else{favs.push(i);toast("Сохранено в избранное")}save();var y=window.scrollY;render();window.scrollTo(0,y)}});
+  Array.prototype.forEach.call(app.querySelectorAll(".cp"),function(b){b.onclick=function(){var p=P[+b.getAttribute("data-i")];if(!access&&!p.free){gate();return}doCopy(p.x,b)}});
+  var d=document.getElementById("demo");if(d)d.onclick=function(){access=true;save();render();toast("Доступ открыт")};
+}
+function gate(){
+  var s=document.createElement("div");s.className="sheet";
+  s.innerHTML='<div class="in"><h3>🔒 Этот промпт в полном доступе</h3><p>Оплатите доступ в боте, и откроются все '+P.length+' промптов сразу. Бесплатные образцы помечены ★.</p><a class="btn" href="'+BOT_URL+'">Получить доступ · '+PRICE+'</a>'+(DEMO?'<button class="btn ghost" id="dm">Демо: я оплатила</button>':'')+'<button class="btn ghost" id="cl">Закрыть</button></div>';
+  document.body.appendChild(s);
+  s.onclick=function(e){if(e.target===s)s.remove()};
+  s.querySelector("#cl").onclick=function(){s.remove()};
+  var dm=s.querySelector("#dm");if(dm)dm.onclick=function(){access=true;save();s.remove();render();toast("Доступ открыт")};
 }
 function doCopy(t,b){
-  function ok(){b.textContent="✓ Скопировано";b.classList.add("done");setTimeout(function(){b.textContent="Скопировать промпт";b.classList.remove("done")},2200)}
-  function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){b.textContent="Не удалось, попробуйте ещё раз"}document.body.removeChild(a)}
+  function ok(){b.textContent="✓ Скопировано";b.classList.add("done");toast("Вставьте в ИИ-чат и отправьте");setTimeout(function(){b.textContent="Скопировать промпт";b.classList.remove("done")},2200)}
+  function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){b.textContent="Не удалось, ещё раз"}document.body.removeChild(a)}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}}catch(e){fb()}
 }
-function route(){var h=location.hash.replace("#","");if(h&&cat(h)){view(h)}else{home("")}}
-window.addEventListener("hashchange",route);route();
+load(render);
 </script>
 </body>
 </html>
