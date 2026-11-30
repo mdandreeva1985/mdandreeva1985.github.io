@@ -35,6 +35,11 @@ h1{font-size:30px;line-height:1.08;margin:0;font-weight:900;letter-spacing:-.02e
 .ph{position:absolute;left:14px;bottom:56px;font-size:11px;font-weight:700;color:rgba(28,27,34,.6)}
 .srch{margin:6px 16px 0;display:flex;align-items:center;background:#f4f2f8;border-radius:16px;padding:0 14px}
 .srch input{border:0;outline:0;flex:1;font-size:16px;padding:14px 8px;background:transparent;color:var(--ink);min-width:0}
+button.card{border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:168px}
+.cnt{margin-top:auto;position:relative;z-index:2;font-size:12.5px;font-weight:700;color:rgba(28,27,34,.6)}
+.sect{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:4px 18px 10px}
+.back{margin:14px 16px 0;border:0;background:#f4f2f8;border-radius:14px;padding:9px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.nv{font-size:10.5px}.nv .e{font-size:21px}
 .hint{padding:10px 18px;color:var(--mute);font-size:13px;text-align:center}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:34px 10px;line-height:1.4}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 4px}
@@ -164,16 +169,23 @@ function card(p){
 }
 function cards(list,emptyMsg){return '<div class="cards">'+(list.length?list.map(card).join(""):'<div class="empty">'+emptyMsg+'</div>')+'</div>'}
 function nav(){
-  var t=[["all","🏠","Все"],["search","🔍","Поиск"],["fav","♥","Избранное"],["me","🔑","Доступ"]];
+  var t=[["all","🏠","Все"],["cats","🗂️","Разделы"],["search","🔍","Поиск"],["fav","♥","Избранное"],["me","🔑","Доступ"]];
   return '<div class="nav">'+t.map(function(x){return '<button class="nv'+(tab===x[0]?' on':'')+'" data-t="'+x[0]+'"><span class="e">'+x[1]+'</span>'+x[2]+(x[0]==="fav"&&favs.length?' ('+favs.length+')':'')+'</button>'}).join("")+'</div>';
 }
 function render(){
   var h="";
   if(tab==="all"){
     h+='<div class="top"><h1>Готовые промпты<br>для вашего ИИ</h1><div class="sub">Скопируйте, отправьте в ИИ-чат, ответьте на вопросы. Остальное он сделает сам.</div></div>';
-    h+='<div class="circles"><button class="cc'+(cur==="all"?' on':'')+'" data-c="all"><div class="ci" style="background:linear-gradient(160deg,#fff4c6,#ffd1e6)">✨</div><span>Все</span></button>'+CATS.map(function(c){return '<button class="cc'+(cur===c.id?' on':'')+'" data-c="'+c.id+'"><div class="ci" style="background:linear-gradient(160deg,'+c.bg[0]+','+c.bg[1]+')">'+c.ic+'</div><span>'+esc(c.nm)+'</span></button>'}).join("")+'</div>';
     h+='<div class="steps"><div class="st"><b>1️⃣</b>Скопируй</div><div class="st"><b>2️⃣</b>Отправь в ИИ</div><div class="st"><b>3️⃣</b>Ответь на вопросы</div><div class="st"><b>4️⃣</b>Получи результат</div></div><div style="height:14px"></div>';
-    h+=cards(P.filter(function(p){return cur==="all"||p.c===cur}),"Здесь пока пусто");
+    h+='<div class="sect">Новое и все промпты</div>'+cards(P.slice().reverse(),"Здесь пока пусто");
+  }
+  if(tab==="cats"){
+    if(cur==="all"){
+      h+='<div class="top"><h1>Разделы</h1><div class="sub">Выберите, что хотите сделать</div></div><div style="height:12px"></div><div class="cards">'+CATS.map(function(c){var n=P.filter(function(p){return p.c===c.id}).length;return '<button class="card cat" data-c="'+c.id+'" style="background:linear-gradient(160deg,'+c.bg[0]+','+c.bg[1]+')"><div class="hd"><span>'+esc(c.nm)+'</span></div><div class="tx">'+esc(c.d)+'</div><div class="art">'+c.ic+'</div><div class="cnt">'+n+' промптов</div></button>'}).join("")+'</div>';
+    }else{
+      var c0=cat(cur);
+      h+='<button class="back" id="bk">← Все разделы</button><div class="top" style="padding-top:12px"><h1>'+c0.ic+' '+esc(c0.nm)+'</h1><div class="sub">'+esc(c0.d)+'</div></div><div style="height:12px"></div>'+cards(P.filter(function(p){return p.c===cur}).reverse(),"Здесь пока пусто");
+    }
   }
   if(tab==="search"){
     h+='<div class="top"><h1>Поиск</h1></div><div class="srch"><span>🔍</span><input id="q" placeholder="Например: открытка, меню, сказка" value="'+esc(q)+'"></div><div style="height:12px"></div><div id="sres"></div>';
@@ -196,10 +208,11 @@ function render(){
   bind();
 }
 function bind(){
-  Array.prototype.forEach.call(app.querySelectorAll("[data-t]"),function(b){b.onclick=function(){tab=b.getAttribute("data-t");render();window.scrollTo(0,0)}});
-  Array.prototype.forEach.call(app.querySelectorAll("[data-c]"),function(b){b.onclick=function(){cur=b.getAttribute("data-c");render()}});
+  Array.prototype.forEach.call(app.querySelectorAll("[data-t]"),function(b){b.onclick=function(){tab=b.getAttribute("data-t");cur="all";render();window.scrollTo(0,0)}});
+  Array.prototype.forEach.call(app.querySelectorAll("[data-c]"),function(b){b.onclick=function(){cur=b.getAttribute("data-c");render();window.scrollTo(0,0)}});
   Array.prototype.forEach.call(app.querySelectorAll("[data-f]"),function(b){b.onclick=function(e){e.stopPropagation();var i=+b.getAttribute("data-f"),k=favs.indexOf(i);if(k>-1){favs.splice(k,1);toast("Убрано из избранного")}else{favs.push(i);toast("Сохранено в избранное")}save();var y=window.scrollY;render();window.scrollTo(0,y)}});
   Array.prototype.forEach.call(app.querySelectorAll(".cp"),function(b){b.onclick=function(){var p=P[+b.getAttribute("data-i")];if(!access&&!p.free){gate();return}doCopy(p.x,b)}});
+  var bk=document.getElementById("bk");if(bk)bk.onclick=function(){cur="all";render();window.scrollTo(0,0)};
   var d=document.getElementById("demo");if(d)d.onclick=function(){access=true;save();render();toast("Доступ открыт")};
 }
 function gate(){
