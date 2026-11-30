@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Готовые промпты — маркетплейс для ИИ</title>
+<style>
+:root{--bg:#fbf6f1;--card:#fff;--ink:#2b2230;--mute:#85798c;--acc:#7c4dff;--acc2:#ff6b9d;--line:#eee4ea;--ok:#1f9d6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#e9e2ee}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);display:flex;justify-content:center}
+#app{width:100%;max-width:460px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:40px}
+header{padding:22px 18px 8px}
+.hello{font-size:13px;color:var(--mute)}
+h1{font-size:25px;line-height:1.15;margin:4px 0 6px;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:14px;color:var(--mute);line-height:1.4}
+.search{margin:14px 18px 4px;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.search input{border:0;outline:0;flex:1;font-size:15px;padding:13px 6px;background:transparent;color:var(--ink);min-width:0}
+.steps{display:flex;gap:8px;margin:14px 18px 6px}
+.step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-size:12px;line-height:1.3;color:var(--mute)}
+.step b{display:block;font-size:20px;margin-bottom:2px}
+.sect{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:20px 18px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}
+.cat{border:0;text-align:left;font:inherit;color:#fff;border-radius:20px;padding:16px 14px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(60,30,90,.12);transition:transform .12s}
+.cat:active{transform:scale(.97)}
+.cat .ic{font-size:38px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.cat .nm{font-weight:800;font-size:16px;line-height:1.15}
+.cat .ct{font-size:12px;opacity:.9;margin-top:3px}
+.cat::after{content:"";position:absolute;right:-24px;top:-24px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.18)}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;margin:16px 18px 0}
+.chead{margin:14px 18px 4px}
+.chead h2{margin:0;font-size:22px}
+.chead p{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.tip{margin:10px 18px 0;background:#fff7e6;border:1px solid #f3dfb2;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.4;color:#6b4a0e}
+/* плитки-промпты */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 12px rgba(60,30,90,.07)}
+.pic{height:132px;display:grid;place-items:center;position:relative;color:#fff}
+.pic .big{font-size:58px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.2))}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:rgba(255,255,255,.92);color:#5b3bb5}
+.badge.free{left:auto;right:8px;background:#fff1d6;color:#a8670a}
+.tt{padding:10px 11px 4px;font-weight:800;font-size:14.5px;line-height:1.2}
+.dd{padding:0 11px;font-size:12px;color:var(--mute);line-height:1.3;flex:1}
+.copy{margin:10px 10px 11px;border:0;border-radius:12px;padding:11px 6px;font:inherit;font-weight:700;font-size:13.5px;color:#fff;background:linear-gradient(90deg,var(--acc),var(--acc2));cursor:pointer}
+.copy.done{background:var(--ok)}
+.empty{padding:30px 18px;text-align:center;color:var(--mute);grid-column:1/-1}
+.foot{margin:24px 18px 0;font-size:12px;color:var(--mute);text-align:center;line-height:1.45}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var CATS=[
+{id:"photo",ic:"📸",nm:"Фотосессии",bg:"linear-gradient(135deg,#7c4dff,#b388ff)",d:"Красивые кадры из ваших фото"},
+{id:"ny",ic:"🎄",nm:"Новый год",bg:"linear-gradient(135deg,#d7263d,#ff7a59)",d:"Открытки, сказки, украшенный дом"},
+{id:"kids",ic:"🧸",nm:"Для мам и детей",bg:"linear-gradient(135deg,#ff6b9d,#ffb3c8)",d:"Сказки, раскраски, герои из детей"},
+{id:"food",ic:"🍲",nm:"Еда",bg:"linear-gradient(135deg,#f59e0b,#fcd34d)",d:"Фото блюд и меню на неделю"},
+{id:"style",ic:"👗",nm:"Стиль и образ",bg:"linear-gradient(135deg,#0ea5a4,#5eead4)",d:"Портреты, образы, аватарки"},
+{id:"fit",ic:"💪",nm:"Тело и здоровье",bg:"linear-gradient(135deg,#22a06b,#86efac)",d:"Тренировки и питание под вас"},
+{id:"home",ic:"🏠",nm:"Дом и праздник",bg:"linear-gradient(135deg,#3b82f6,#93c5fd)",d:"Подарки, сценарии, планы дел"},
+{id:"blog",ic:"📱",nm:"Для блога",bg:"linear-gradient(135deg,#6d28d9,#f472b6)",d:"Обложки, инфографика, посты"}
+];
+
+/* Сборка промпта-интервью: ИИ сам просит фото, сам задаёт вопросы по одному, потом делает результат */
+function mk(o){
+  var s="Ты мой помощник. Сейчас мы вместе сделаем: "+o.task+".\n\n";
+  s+="Правила для тебя:\n";
+  var n=1;
+  if(o.photo){s+=n+". Первым сообщением попроси меня прислать "+o.photo+" и дождись её. Пока фото нет, ничего не делай.\n";n++}
+  if(o.asks&&o.asks.length){s+=n+". Затем задавай мне вопросы по одному, не все сразу, и жди ответа на каждый. Вот что нужно узнать: "+o.asks.join("; ")+". Если я затрудняюсь ответить, предложи 2–3 варианта на выбор.\n";n++}
+  s+=n+". Говори простыми словами, без сложных терминов.\n";n++;
+  s+=n+". Когда всё узнаешь, в одном-двух предложениях повтори, что понял, и сразу сделай: "+o.res+"\n";n++;
+  s+=n+". В конце спроси, что поправить, и предложи ещё один вариант.\n\n";
+  s+="Начинай с первого шага.";
+  return s;
+}
+var FACE="Лицо, причёска и возраст человека должны быть точно как на фото, узнаваемость важнее стиля.";
+var P=[
+{c:"photo",ic:"❄️",bg:"linear-gradient(135deg,#7c4dff,#c4b5fd)",t:"Зимний портрет",d:"Снег, огоньки, мягкий свет",free:1,x:mk({task:"красивый зимний портрет по моей фотографии",photo:"мою фотографию (лучше, чтобы лицо было хорошо видно)",asks:["какое настроение хочу: нежное, сказочное или строгое","хочу ли в кадре снег, огоньки гирлянд, лес или город","какой формат нужен: вертикальный для сторис или квадрат для аватарки"],res:"зимний портрет. "+FACE+" Одежду оставь как на фото. Мягкий вечерний свет, золотые огоньки боке. Без текста на картинке."})},
+{c:"photo",ic:"🎬",bg:"linear-gradient(135deg,#334155,#94a3b8)",t:"Кадр из фильма",d:"Кинематографичное фото",x:mk({task:"кинематографичный кадр по моей фотографии",photo:"мою фотографию",asks:["в каком жанре кадр: драма, романтика, приключение","какой цвет настроения ближе: тёплый или холодный"],res:"кинематографичный кадр: мягкий контровой свет, небольшая глубина резкости, широкий кадр, лёгкая плёночная зернистость. "+FACE+" Без текста."})},
+{c:"photo",ic:"📰",bg:"linear-gradient(135deg,#be185d,#f9a8d4)",t:"Я на обложке журнала",d:"Глянцевая обложка с заголовками",x:mk({task:"обложка глянцевого журнала с моим фото",photo:"мою фотографию",asks:["как назвать журнал","какой главный заголовок на обложке","какие 3 коротких анонса поместить сбоку"],res:"обложку журнала с профессиональной вёрсткой, мягким студийным светом, форматом 4:5. "+FACE})},
+{c:"photo",ic:"🌲",bg:"linear-gradient(135deg,#14532d,#86efac)",t:"Двойная экспозиция",d:"Силуэт, внутри которого лес",x:mk({task:"художественный портрет с эффектом двойной экспозиции",photo:"мою фотографию, где человек виден в профиль или вполоборота",asks:["что должно быть внутри силуэта: лес, море, город, цветы или горы","какое время суток: закат, рассвет или ночь"],res:"портрет с двойной экспозицией: внутри силуэта выбранный мной пейзаж, нежные плавные переходы, светлый фон. "+FACE+" Без текста."})},
+
+{c:"ny",ic:"🎅",bg:"linear-gradient(135deg,#d7263d,#ff9a76)",t:"Малыш с Дедом Морозом",d:"Волшебная открытка",free:1,x:mk({task:"новогоднюю иллюстрацию, где ребёнок рядом с добрым Дедом Морозом",photo:"фотографию ребёнка (лицо должно быть хорошо видно)",asks:["как зовут ребёнка и сколько ему лет","где происходит сцена: у ёлки дома или в зимнем лесу","что Дед Мороз дарит ребёнку","хочу ли надпись на открытке и какую"],res:"новогоднюю иллюстрацию в тёплом стиле детской книги. Лицо, причёска и возраст ребёнка точно как на фото, узнаваемость важнее стиля. Мягкий свет гирлянд, золотые огоньки боке, падающий снег. Палитра: красный, золотой, тёмно-зелёный. Формат 4:5."})},
+{c:"ny",ic:"👨‍👩‍👧",bg:"linear-gradient(135deg,#9f1239,#fda4af)",t:"Семейная открытка",d:"Вся семья у ёлки",x:mk({task:"новогоднюю открытку по нашему семейному фото",photo:"семейную фотографию (лица должны быть хорошо видны)",asks:["кого поздравляем и какие имена написать на открытке","в каком стиле: уютная классика, скандинавский или сказочный"],res:"новогоднюю открытку: семья у наряженной ёлки, тёплый свет гирлянд, снег за окном, мандарины и свечи. Внизу аккуратно «С Новым годом, [имена]!». "+"Все лица точно как на фото. Формат 4:5."})},
+{c:"ny",ic:"🐱",bg:"linear-gradient(135deg,#b45309,#fcd34d)",t:"Питомец в костюме",d:"Кот или собака в наряде",x:mk({task:"новогоднее фото моего питомца в костюме",photo:"фотографию питомца (мордочка хорошо видна)",asks:["кто это: кот, собака или другой питомец и как его зовут","в кого его нарядить: в Деда Мороза, Снегурочку или эльфа"],res:"новогоднее фото: питомец в выбранном костюме, фон ёлка и гирлянды, тёплый свет. Мордочка и окрас точно как на фото. Мило и смешно, очень чётко. Без текста."})},
+{c:"ny",ic:"🕯️",bg:"linear-gradient(135deg,#065f46,#6ee7b7)",t:"Комната к Новому году",d:"Дом с украшениями",x:mk({task:"показать, как будет выглядеть моя комната, украшенная к Новому году",photo:"фотографию комнаты, которую хочу украсить",asks:["что уже есть из украшений","какой стиль нравится: классика, скандинавский или сказочный","есть ли дети или питомцы, о ком надо подумать при выборе украшений"],res:"три реалистичных варианта этой комнаты, украшенной к Новому году, мебель и планировку не меняй. Ёлка, гирлянды, свечи, уютный свет. Потом дай список, что купить."})},
+{c:"ny",ic:"💌",bg:"linear-gradient(135deg,#7f1d1d,#fca5a5)",t:"Ретро-открытка",d:"Как в советских открытках",x:mk({task:"ретро-открытку в духе советских новогодних открыток по моему фото",photo:"мою фотографию или семейное фото",asks:["кому открытка и какую подпись написать"],res:"ретро-открытку 60-х: зернистая бумага, тёплые приглушённые цвета, снежинки, ёлочные игрушки, внизу подпись «С Новым годом!». Лица точно как на фото."})},
+{c:"ny",ic:"✨",bg:"linear-gradient(135deg,#a16207,#fde68a)",t:"Мой год коллажем",d:"Итоги года из ваших фото",x:mk({task:"коллаж «Мой год» из моих фотографий в стиле скрапбука",photo:"3–6 лучших фотографий этого года (присылай по одной, я скажу, когда хватит)",asks:["какой год подводим","какое слово лучше всего описывает мой год"],res:"коллаж в стиле скрапбука: бумажные слои, рамки, наклейки, золотые звёзды, пара рукописных подписей, в центре крупно число года. Лица не менять."})},
+{c:"ny",ic:"🎄",bg:"linear-gradient(135deg,#166534,#4ade80)",t:"Новогодний стол",d:"Меню и план на 30–31 декабря",x:mk({task:"меню новогоднего стола и план приготовления",asks:["сколько человек за столом и есть ли дети","что не едим или на что аллергия","какой бюджет и сколько времени готова тратить на кухне","какие блюда любим и что обязательно должно быть"],res:"меню: 3 закуски, 2 горячих блюда, салат и десерт. Блюда простые, домашние. Дай расчёт продуктов, порядок по времени (что готовить 30 декабря, а что 31) и список покупок по отделам магазина."})},
+
+{c:"kids",ic:"🌙",bg:"linear-gradient(135deg,#4338ca,#a5b4fc)",t:"Сказка на ночь",d:"Про вашего ребёнка",free:1,x:mk({task:"добрую сказку на ночь, где главный герой мой ребёнок",asks:["как зовут ребёнка и сколько ему лет","чем он увлекается и что любит больше всего","чего он боится или чему ему нужно научиться (делиться, быть смелым, не бояться темноты)","кто будет его волшебным другом в сказке"],res:"сказку на 5–6 абзацев простыми словами, добрую, без страшных моментов, с добрым концом и последней фразой, которая настраивает на сон."})},
+{c:"kids",ic:"🖍️",bg:"linear-gradient(135deg,#f97316,#fdba74)",t:"Раскраска из фото",d:"Ребёнок раскрашивает себя",x:mk({task:"раскраску по фотографии моего ребёнка",photo:"фотографию ребёнка",asks:["какой сюжет добавить вокруг: снежинки, космос, сказочный лес или любимые игрушки","сколько ребёнку лет, чтобы подобрать сложность"],res:"раскраску: чёткие чёрные контуры на белом фоне, без заливки и теней, крупные детали. Лицо узнаваемо."})},
+{c:"kids",ic:"🦄",bg:"linear-gradient(135deg,#db2777,#f9a8d4)",t:"Ребёнок — герой мультфильма",d:"Как персонаж доброго мультика",x:mk({task:"рисунок, где мой ребёнок как герой доброго мультфильма",photo:"фотографию ребёнка",asks:["кем он будет: принцем, космонавтом, супергероем, волшебником","что он делает на картинке и где"],res:"рисунок в стиле тёплого современного мультфильма: большие выразительные глаза, но черты лица, причёска и цвет волос точно как на фото. Яркие чистые цвета, добрый волшебный фон. Без текста."})},
+{c:"kids",ic:"😜",bg:"linear-gradient(135deg,#0891b2,#67e8f9)",t:"Стикеры с ребёнком",d:"12 забавных стикеров",x:mk({task:"набор из 12 стикеров с моим ребёнком для мессенджера",photo:"фотографию ребёнка",asks:["какие эмоции и ситуации хочу видеть: смеётся, спит, обнимает, удивлён, грустит"],res:"лист из 12 стикеров в едином мультяшном стиле, белый контур, светлый фон. Лицо узнаваемо на каждом."})},
+{c:"kids",ic:"🎂",bg:"linear-gradient(135deg,#e11d48,#fda4af)",t:"День рождения дома",d:"Сценарий и игры",x:mk({task:"сценарий детского дня рождения дома",asks:["сколько детей и какого они возраста","на сколько часов праздник","чем увлекается именинник","есть ли ограничения: тесная квартира, аллергии, маленький бюджет"],res:"сценарий по минутам: 5 игр без сложной подготовки, один конкурс с призами, простое угощение. Добавь список, что купить заранее."})},
+
+{c:"food",ic:"🍽️",bg:"linear-gradient(135deg,#f59e0b,#fde68a)",t:"Фото блюда как в ресторане",d:"Ваша еда выглядит дорого",free:1,x:mk({task:"профессиональное фото блюда по моему снимку",photo:"фото блюда",asks:["для чего фото: меню, пост в блоге или маркетплейс","какой фон нравится: тёмный стол, светлый мрамор или деревянный"],res:"профессиональную съёмку блюда, само блюдо не меняй. Красивая подача, мягкий боковой свет, лёгкий пар, свежая зелень рядом, высокая детализация. Без текста."})},
+{c:"food",ic:"🥗",bg:"linear-gradient(135deg,#65a30d,#bef264)",t:"Раскладка сверху",d:"Продукты красиво на столе",x:mk({task:"красивую раскладку предметов, вид строго сверху",photo:"фото предметов или продуктов",asks:["на какой поверхности разложить"],res:"раскладку вид сверху: много воздуха между предметами, мягкий дневной свет, аккуратные тени. Без текста."})},
+{c:"food",ic:"🛒",bg:"linear-gradient(135deg,#ea580c,#fdba74)",t:"Меню на неделю",d:"И готовый список покупок",x:mk({task:"меню на неделю и список покупок",asks:["на сколько человек","что не едим и что любим","какой бюджет на неделю","сколько времени готовы тратить на готовку в день"],res:"меню: завтрак, обед и ужин на каждый день, простые блюда из обычных продуктов, в конце общий список покупок по отделам магазина."})},
+
+{c:"style",ic:"🙋‍♀️",bg:"linear-gradient(135deg,#0d9488,#99f6e4)",t:"Аватарка для соцсетей",d:"Один красивый портрет",free:1,x:mk({task:"аккуратный портрет для аватарки",photo:"мою фотографию, где хорошо видно лицо",asks:["для какой соцсети аватарка","какой фон нравится: светлый, цветной или размытый"],res:"портрет: мягкий студийный свет, фон в тон одежде, естественная кожа без пластикового эффекта, квадратный формат, лицо по центру. "+FACE+" Без текста."})},
+{c:"style",ic:"🎨",bg:"linear-gradient(135deg,#7c3aed,#ddd6fe)",t:"Дружеский шарж",d:"Весёлый рисунок по фото",x:mk({task:"весёлый дружеский шарж по фотографии",photo:"фотографию человека",asks:["что в человеке подчеркнуть: хобби, профессию, любимую вещь"],res:"шарж: слегка увеличенные выразительные черты, но человек легко узнаётся. Яркие цвета, светлый фон, лёгкая текстура маркера. Без текста."})},
+{c:"style",ic:"📼",bg:"linear-gradient(135deg,#a16207,#fdba74)",t:"Плёночное фото 90-х",d:"Тёплая ностальгия",x:mk({task:"плёночный снимок в духе 90-х по моей фотографии",photo:"мою фотографию",asks:["хочу ли дату в углу кадра, как на старых плёнках"],res:"плёночный снимок: тёплые тона, мягкая зернистость, небольшие засветы по краю. "+FACE+" Без лишнего текста."})},
+{c:"style",ic:"👚",bg:"linear-gradient(135deg,#be123c,#fda4af)",t:"Подбор образа",d:"Три готовых комплекта",x:mk({task:"подбор трёх образов",asks:["на какой повод","мой рост и размер","какой стиль нравится и что точно не буду носить","какой бюджет"],res:"три образа: что надеть, какие аксессуары и обувь, что можно заменить из базового гардероба."})},
+
+{c:"fit",ic:"🏋️",bg:"linear-gradient(135deg,#15803d,#86efac)",t:"Тренировки дома, 4 недели",d:"Без инвентаря, под вашу цель",free:1,x:mk({task:"план тренировок дома на 4 недели",asks:["возраст, рост и вес","цель: похудеть, стать сильнее или быть бодрее","сколько раз в неделю и сколько минут есть на тренировку","есть ли инвентарь","есть ли ограничения по здоровью"],res:"план по неделям с коротким объяснением каждого упражнения, чтобы можно было делать по тексту."})},
+{c:"fit",ic:"🥑",bg:"linear-gradient(135deg,#4d7c0f,#bef264)",t:"План питания на неделю",d:"Без жёстких диет",x:mk({task:"план питания на неделю",asks:["возраст, рост, вес и цель","что не ем и что люблю","сколько времени готова готовить и какой бюджет"],res:"расписание по дням, порции в граммах и список покупок. Без жёстких диет, чтобы так можно было жить."})},
+
+{c:"home",ic:"🎁",bg:"linear-gradient(135deg,#2563eb,#93c5fd)",t:"Идеи подарков",d:"10 идей под человека",free:1,x:mk({task:"подбор подарка",asks:["кому подарок: кто этот человек","сколько ему лет и чем увлекается","какой бюджет","что дарили раньше"],res:"10 идей подарка. Для каждой одна фраза, почему подойдёт, и где проще найти."})},
+{c:"home",ic:"💬",bg:"linear-gradient(135deg,#0ea5e9,#bae6fd)",t:"Тёплое поздравление",d:"Три варианта на выбор",x:mk({task:"тёплое поздравление",asks:["с каким праздником и кого поздравляю","что важно сказать этому человеку","какая у нас с ним близость и как мы обычно общаемся"],res:"три варианта по 4–5 предложений без пафоса и штампов: душевный, весёлый и короткий для сообщения."})},
+{c:"home",ic:"📋",bg:"linear-gradient(135deg,#4f46e5,#a5b4fc)",t:"План дел до 31 декабря",d:"Всё успеть без суеты",x:mk({task:"план дел до Нового года",asks:["какое сегодня число","какие дела нужно успеть: уборка, подарки, продукты, ёлка и другое","в какие дни и часы я свободна"],res:"план по дням, не больше 3 дел на день, с одним свободным днём перед праздником."})},
+{c:"home",ic:"💰",bg:"linear-gradient(135deg,#0f766e,#5eead4)",t:"Бюджет праздника",d:"Посчитать и сэкономить",x:mk({task:"бюджет праздника",asks:["какой праздник и сколько гостей","сколько денег готова потратить всего","что важнее всего: стол, подарки или украшения"],res:"таблицу по статьям расходов и советы, где сэкономить, не испортив настроение."})},
+
+{c:"blog",ic:"🎯",bg:"linear-gradient(135deg,#6d28d9,#c4b5fd)",t:"Мудборд для блога",d:"Палитра и настроение",free:1,x:mk({task:"мудборд для моего блога",photo:"фото, которое лучше всего передаёт моё настроение или стиль",asks:["о чём мой блог и для кого он","какие 3 слова про моё настроение в блоге"],res:"мудборд: палитра из 5 цветов, 3 фактуры, 4 мелких детали и 2 образа настроения в одном стиле, аккуратная сетка, как доска Pinterest. Без подписей."})},
+{c:"blog",ic:"📊",bg:"linear-gradient(135deg,#0284c7,#7dd3fc)",t:"Инфографика",d:"Объяснить за 5 блоков",x:mk({task:"инфографику из 5 блоков",asks:["о чём инфографика и для кого","какие 5 главных мыслей хочу донести"],res:"инфографику: 5 блоков, у каждого иконка, заголовок до 3 слов и одна короткая фраза. Светлый фон, 2–3 цвета, текст на русском, крупный и читаемый."})},
+{c:"blog",ic:"📢",bg:"linear-gradient(135deg,#db2777,#fbcfe8)",t:"Рекламная картинка",d:"Для поста или карточки товара",x:mk({task:"рекламную картинку",photo:"фото товара или услуги",asks:["какой заголовок написать","какое действие должен сделать человек: написать, купить, записаться"],res:"рекламную картинку с крупным заголовком и кнопкой с действием, предмет в центре, фон в тон фото, много воздуха, формат 4:5."})},
+{c:"blog",ic:"🗓️",bg:"linear-gradient(135deg,#4338ca,#818cf8)",t:"План постов на неделю",d:"Контент без ступора",x:mk({task:"контент-план для моего блога на неделю",asks:["о чём мой блог","кто моя аудитория и чем она живёт","что я продаю или хочу продвигать","как я обычно пишу: живо, строго, с юмором"],res:"7 идей постов. Для каждой: тема, цепляющий первый абзац и одно действие для читателя. Чередуй пользу, личные истории и мягкую продажу."})}
+];
+
+var app=document.getElementById("app");
+var cat=function(id){return CATS.filter(function(c){return c.id===id})[0]};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function tile(p){
+  var i=P.indexOf(p);
+  return '<div class="tile"><div class="pic" style="background:'+p.bg+'">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'')+'<span class="big">'+p.ic+'</span><span class="badge">'+(p.x.indexOf("прислать")>-1&&p.x.indexOf("Первым сообщением")>-1?"📷 с фото":"✍️ текст")+'</span>'+(p.free?'<span class="badge free">★ бесплатно</span>':'')+'</div><div class="tt">'+esc(p.t)+'</div><div class="dd">'+esc(p.d)+'</div><button class="copy" data-i="'+i+'">Скопировать промпт</button></div>';
+}
+function home(q){
+  var h='<header><div class="hello">Привет! 👋</div><h1>Готовые промпты <span>на все случаи жизни</span></h1><div class="sub">Нажми «Скопировать», вставь в свой ИИ и отправь. Дальше ИИ сам всё спросит и сделает.</div></header>';
+  h+='<div class="search"><span>🔍</span><input id="q" placeholder="Поиск: открытка, меню, тренировки…" value="'+esc(q||"")+'"></div>';
+  h+='<div class="steps"><div class="step"><b>1️⃣</b>Скопируй промпт</div><div class="step"><b>2️⃣</b>Отправь его в ИИ</div><div class="step"><b>3️⃣</b>Ответь на вопросы</div><div class="step"><b>4️⃣</b>Получи результат</div></div>';
+  if(q){
+    var r=P.filter(function(p){return (p.t+" "+p.d).toLowerCase().indexOf(q.toLowerCase())>-1});
+    h+='<div class="sect">Найдено: '+r.length+'</div><div class="tiles">'+(r.length?r.map(tile).join(""):'<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>')+'</div>';
+  }else{
+    h+='<div class="sect">Разделы</div><div class="grid">'+CATS.map(function(c){var n=P.filter(function(p){return p.c===c.id}).length;return '<button class="cat" style="background:'+c.bg+'" data-c="'+c.id+'"><span class="ic">'+c.ic+'</span><span><div class="nm">'+c.nm+'</div><div class="ct">'+n+' промптов</div></span></button>'}).join("")+'</div>';
+  }
+  h+='<div class="foot">Работает в ChatGPT, Алисе AI, GigaChat и Gemini.<br>Просто вставьте и отправьте. Ничего придумывать не надо.</div>';
+  app.innerHTML=h;
+  var qi=document.getElementById("q");
+  qi.addEventListener("input",function(){var v=qi.value.trim();home(v);var n=document.getElementById("q");n.focus();n.setSelectionRange(n.value.length,n.value.length)});
+  bind();
+}
+function view(id){
+  var c=cat(id);var items=P.filter(function(p){return p.c===id});
+  app.innerHTML='<button class="back" id="bk">← Все разделы</button><div class="chead"><h2>'+c.ic+' '+c.nm+'</h2><p>'+c.d+'</p></div><div class="tip">Нажмите «Скопировать промпт» и отправьте его в ИИ-чат. Если нужно фото, ИИ сам попросит его прислать.</div><div class="sect">Выберите</div><div class="tiles">'+items.map(tile).join("")+'</div>';
+  document.getElementById("bk").onclick=function(){location.hash="";};
+  bind();window.scrollTo(0,0);
+}
+function bind(){
+  Array.prototype.forEach.call(app.querySelectorAll(".cat"),function(b){b.onclick=function(){location.hash=b.getAttribute("data-c")}});
+  Array.prototype.forEach.call(app.querySelectorAll(".copy"),function(b){b.onclick=function(){doCopy(P[+b.getAttribute("data-i")].x,b)}});
+}
+function doCopy(t,b){
+  function ok(){b.textContent="✓ Скопировано";b.classList.add("done");setTimeout(function(){b.textContent="Скопировать промпт";b.classList.remove("done")},2200)}
+  function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){b.textContent="Не удалось, попробуйте ещё раз"}document.body.removeChild(a)}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}}catch(e){fb()}
+}
+function route(){var h=location.hash.replace("#","");if(h&&cat(h)){view(h)}else{home("")}}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
