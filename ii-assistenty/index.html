@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-ассистенты для жизни</title>
+<meta name="description" content="Готовые ИИ-ассистенты для дома и семьи: лукбук из ваших вещей, сказка и раскраска с ребёнком в главной роли, семейный календарь, рецепты по фото холодильника, разбор договора и личный помощник.">
+<meta property="og:title" content="ИИ-ассистенты для жизни">
+<meta property="og:description" content="Готовые ИИ-ассистенты для дома и семьи. Вставили инструкцию в чат с ИИ, ответили на пару вопросов и получили результат.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#">
+      <span class="logo__mark">✨</span>
+      <span class="logo__text">ИИ-ассистенты <em>для жизни</em></span>
+    </a>
+    <nav class="nav" aria-label="Меню">
+      <a href="#katalog">Ассистенты</a>
+      <a href="#kak">Как это работает</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+    <a class="btn btn--small" href="#katalog">Выбрать</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ПЕРВЫЙ ЭКРАН -->
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="label">7 готовых ассистентов · для дома и семьи</p>
+      <h1>ИИ-ассистенты, которые делают <em>за вас</em> то, на что вечно нет времени</h1>
+      <p class="lead">Собрать образ из своих вещей, придумать сказку на ночь, решить, что приготовить на ужин, разобраться в договоре. Вы вставляете инструкцию в чат с ИИ, отвечаете на пару простых вопросов и получаете готовый результат.</p>
+      <div class="hero__btns">
+        <a class="btn" href="#katalog">Выбрать ассистента</a>
+        <a class="btn btn--ghost" href="#kak">Как это работает</a>
+      </div>
+    </div>
+    <div class="hero__chat" aria-hidden="true">
+      <div class="bubble bubble--ai">Привет! Подскажу, что вкусного приготовить сегодня 🍳 Пришлите фото холодильника.</div>
+      <div class="bubble bubble--me">📷 фото.jpg<br>Нас трое, есть полчаса</div>
+      <div class="bubble bubble--ai">Отлично! Вот 3 блюда из того, что у вас есть:<br>1. Омлет с овощами 🥚<br>2. Паста с курицей 🍝<br>3. Сырники 🥞</div>
+    </div>
+  </div>
+</section>
+
+<!-- ЧЕМ ОТЛИЧАЕТСЯ -->
+<section class="section">
+  <div class="wrap">
+    <h2 class="h2">Обычный чат с ИИ и <em>ассистент</em>: в чём разница</h2>
+    <div class="compare">
+      <div class="compare__col">
+        <h3>Обычный чат</h3>
+        <ul class="list list--minus">
+          <li>Нужно самой придумать, что и как спросить</li>
+          <li>Ответ общий, «для всех», а не про вас</li>
+          <li>Приходится много раз переписывать запрос</li>
+          <li>В итоге куча текста, а не готовая вещь</li>
+        </ul>
+      </div>
+      <div class="compare__col compare__col--good">
+        <h3>ИИ-ассистент</h3>
+        <ul class="list list--plus">
+          <li>Сам ведёт разговор: задаёт вопросы по одному</li>
+          <li>Учитывает именно ваши фото, вещи, ребёнка, задачу</li>
+          <li>Не переспрашивает то, что вы уже сказали</li>
+          <li>Выдаёт готовый результат: PDF-книгу, лукбук, рецепты, разбор</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАТАЛОГ -->
+<section class="section section--soft" id="katalog">
+  <div class="wrap">
+    <h2 class="h2">Выберите <em>своего</em> ассистента</h2>
+    <div class="filters" role="tablist" aria-label="Фильтр">
+      <button class="chip is-on" data-f="all">Все</button>
+      <button class="chip" data-f="deti">Для детей</button>
+      <button class="chip" data-f="dom">Для дома</button>
+      <button class="chip" data-f="ya">Для себя</button>
+    </div>
+
+    <div class="cards">
+
+      <article class="card" data-tags="ya">
+        <div class="card__icon">👗</div>
+        <h3>ИИ-ассистент по образу</h3>
+        <p class="card__sub">Лукбук из ваших собственных вещей</p>
+        <ul class="list list--dot">
+          <li>Вы фотографируете свои вещи</li>
+          <li>Ассистент собирает из них готовые образы на сезон</li>
+          <li>Ничего не нужно докупать</li>
+        </ul>
+        <p class="card__result"><b>Результат:</b> лукбук в PDF</p>
+        <a class="btn btn--card" href="#kontakt" data-name="по образу">Хочу этого ассистента</a>
+      </article>
+
+      <article class="card" data-tags="deti">
+        <div class="card__icon">📖</div>
+        <h3>ИИ-ассистент по сказкам</h3>
+        <p class="card__sub">Сказка на ночь, где ваш ребёнок главный герой</p>
+        <ul class="list list--dot">
+          <li>Учитывает характер и увлечения ребёнка</li>
+          <li>Рисует иллюстрации по его фотографии</li>
+          <li>Можно вплести нужную мысль: про смелость, дружбу, сон</li>
+        </ul>
+        <p class="card__result"><b>Результат:</b> иллюстрированная книга в PDF</p>
+        <a class="btn btn--card" href="#kontakt" data-name="по сказкам">Хочу этого ассистента</a>
+      </article>
+
+      <article class="card" data-tags="deti">
+        <div class="card__icon">🖍️</div>
+        <h3>ИИ-ассистент по раскраскам</h3>
+        <p class="card__sub">Раскраска с ребёнком в главной роли</p>
+        <ul class="list list--dot">
+          <li>Рисует контуры по фото ребёнка</li>
+          <li>Тема на выбор: Новый год, лето, день рождения и другие</li>
+          <li>Можно распечатать дома</li>
+        </ul>
+        <p class="card__result"><b>Результат:</b> книга-раскраска в PDF</p>
+        <a class="btn btn--card" href="#kontakt" data-name="по раскраскам">Хочу этого ассистента</a>
+      </article>
+
+      <article class="card" data-tags="deti dom">
+        <div class="card__icon">📅</div>
+        <h3>ИИ-ассистент по календарям</h3>
+        <p class="card__sub">Настенный календарь с вашей семьёй</p>
+        <ul class="list list--dot">
+          <li>12 разных картинок по вашим фото, своя на каждый месяц</li>
+          <li>Детский или семейный, с важными датами</li>
+          <li>Отличный подарок бабушкам и дедушкам</li>
+        </ul>
+        <p class="card__result"><b>Результат:</b> календарь в PDF для печати</p>
+        <a class="btn btn--card" href="#kontakt" data-name="по календарям">Хочу этого ассистента</a>
+      </article>
+
+      <article class="card" data-tags="dom">
+        <div class="card__icon">🍳</div>
+        <h3>ИИ-ассистент по кухне</h3>
+        <p class="card__sub">Что приготовить сегодня по фото холодильника</p>
+        <ul class="list list--dot">
+          <li>Видит, какие продукты у вас есть</li>
+          <li>Учитывает, сколько вас и сколько есть времени</li>
+          <li>Предлагает 3 блюда с понятными рецептами</li>
+        </ul>
+        <p class="card__result"><b>Результат:</b> рецепты прямо в чате</p>
+        <a class="btn btn--card" href="#kontakt" data-name="по кухне">Хочу этого ассистента</a>
+      </article>
+
+      <article class="card" data-tags="dom ya">
+        <div class="card__icon">📄</div>
+        <h3>ИИ-ассистент по договорам</h3>
+        <p class="card__sub">Простыми словами о том, что вы подписываете</p>
+        <ul class="list list--dot">
+          <li>Читает договор с вашей стороны</li>
+          <li>Показывает риски и что стоит попросить изменить</li>
+          <li>Подсказывает вопросы для юриста. Юриста не заменяет</li>
+        </ul>
+        <p class="card__result"><b>Результат:</b> понятный разбор в чате</p>
+        <a class="btn btn--card" href="#kontakt" data-name="по договорам">Хочу этого ассистента</a>
+      </article>
+
+      <article class="card card--wide" data-tags="ya dom">
+        <div class="card__icon">💛</div>
+        <h3>Личный ИИ-ассистент</h3>
+        <p class="card__sub">Для тех, кто не знает, как спросить у ИИ</p>
+        <ul class="list list--dot">
+          <li>Сам задаёт наводящие вопросы и выясняет, что вам нужно</li>
+          <li>Пересказывает, как понял, и только потом решает задачу</li>
+          <li>Подходит для любых бытовых вопросов: письмо, план, выбор, подсчёт</li>
+        </ul>
+        <p class="card__result"><b>Результат:</b> решённая задача, по желанию в таблице</p>
+        <a class="btn btn--card" href="#kontakt" data-name="личного">Хочу этого ассистента</a>
+      </article>
+
+    </div>
+
+    <div class="bundle">
+      <div>
+        <p class="label">Выгоднее всего</p>
+        <h3>Все 7 ассистентов сразу</h3>
+        <p>Один набор на всю семью: для детей, для дома и для себя.</p>
+      </div>
+      <a class="btn" href="#kontakt" data-name="все 7 ассистентов">Хочу весь набор</a>
+    </div>
+  </div>
+</section>
+
+<!-- КАК ЭТО РАБОТАЕТ -->
+<section class="section" id="kak">
+  <div class="wrap">
+    <h2 class="h2">Как это <em>работает</em></h2>
+    <ol class="steps">
+      <li><span class="steps__n">01</span><h3>Выбираете ассистента</h3><p>Одного или сразу весь набор.</p></li>
+      <li><span class="steps__n">02</span><h3>Получаете инструкцию</h3><p>Готовый текст-инструкцию и короткую памятку, куда его вставить.</p></li>
+      <li><span class="steps__n">03</span><h3>Вставляете в чат с ИИ</h3><p>В ChatGPT, Claude или другой привычный чат. Ассистент сразу начинает разговор.</p></li>
+      <li><span class="steps__n">04</span><h3>Получаете результат</h3><p>Отвечаете на несколько простых вопросов и забираете готовый файл или ответ.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ЧТО ОСТАЁТСЯ -->
+<section class="section section--soft">
+  <div class="wrap keep">
+    <div>
+      <h2 class="h2 h2--left">Что остаётся <em>у вас</em></h2>
+      <p class="lead">Ассистент ваш навсегда. Пользуйтесь сколько угодно раз: новая сказка каждый вечер, новый календарь каждый год.</p>
+    </div>
+    <ul class="list list--plus keep__list">
+      <li>Готовая инструкция для ИИ</li>
+      <li>Памятка «как запустить за 2 минуты»</li>
+      <li>Примеры вопросов и ответов</li>
+      <li>Бесплатные обновления инструкции</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ВОПРОСЫ -->
+<section class="section" id="voprosy">
+  <div class="wrap wrap--narrow">
+    <h2 class="h2">Частые <em>вопросы</em></h2>
+    <details class="faq">
+      <summary>Я никогда не работала с ИИ. У меня получится?</summary>
+      <p>Да. Ассистент сам ведёт разговор и задаёт вопросы по одному. Вам нужно только вставить инструкцию и отвечать. Если не знаете, что ответить, он предложит варианты.</p>
+    </details>
+    <details class="faq">
+      <summary>Нужна ли платная подписка на ИИ?</summary>
+      <p>Ассистентам, которые отвечают текстом (кухня, договоры, личный), хватает бесплатной версии. Тем, кто рисует картинки и собирает PDF (сказки, раскраски, календари, образ), лучше работать в платной версии ChatGPT или Claude: там больше картинок и файлов за день.</p>
+    </details>
+    <details class="faq">
+      <summary>Это безопасно? Куда уходят фото ребёнка?</summary>
+      <p>Фото остаются в вашем собственном чате с ИИ. Ни я, ни кто-то ещё их не видит. Вы можете удалить чат в любой момент.</p>
+    </details>
+    <details class="faq">
+      <summary>Сколько раз можно пользоваться?</summary>
+      <p>Сколько угодно. Ассистент остаётся у вас навсегда.</p>
+    </details>
+    <details class="faq">
+      <summary>Ассистент по договорам заменяет юриста?</summary>
+      <p>Нет. Он помогает понять договор простыми словами, найти спорные места и подготовить вопросы. Для важных сделок обязательно покажите договор юристу.</p>
+    </details>
+    <details class="faq">
+      <summary>Как получить ассистента?</summary>
+      <p>Нажмите «Хочу этого ассистента» и напишите мне. Я пришлю инструкцию и памятку.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ОБ АВТОРЕ -->
+<section class="section section--soft">
+  <div class="wrap author">
+    <div class="author__photo" aria-hidden="true">М</div>
+    <div>
+      <p class="label">Кто делает ассистентов</p>
+      <h2 class="h2 h2--left">Мария</h2>
+      <p class="lead">Я придумываю и сама проверяю каждого ассистента на реальных задачах: своих, своей семьи и друзей. Моя цель, чтобы ИИ был понятным помощником в обычной жизни, а не сложной игрушкой для айтишников.</p>
+    </div>
+  </div>
+</section>
+
+<!-- СКОРО -->
+<section class="section">
+  <div class="wrap">
+    <div class="soon">
+      <p class="label">Скоро</p>
+      <h2>ИИ-ассистенты <em>для работы</em></h2>
+      <p>Отдельная линейка для экспертов и предпринимателей. Следите за новостями.</p>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТ -->
+<section class="section section--accent" id="kontakt">
+  <div class="wrap wrap--narrow center">
+    <h2 class="h2">Хотите <em>ассистента?</em></h2>
+    <p class="lead">Напишите мне в Telegram, какой ассистент вам нужен, и я пришлю его вместе с памяткой.</p>
+    <p class="pick" id="pick" hidden></p>
+    <a class="btn btn--big" id="tg" href="https://t.me/" target="_blank" rel="noopener">Написать в Telegram</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© 2026 ИИ-ассистенты для жизни</span>
+    <nav>
+      <a href="#katalog">Ассистенты</a>
+      <a href="#kak">Как это работает</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+    <nav><a href="../privacy.html">Политика конфиденциальности</a><a href="../oferta.html">Оферта</a></nav>
+    <small>ИП Андреева Мария Дмитриевна · ИНН 143000978153 · ОГРНИП 320144700041110<br>ChatGPT и Claude принадлежат их владельцам. Сайт не связан с OpenAI и Anthropic.</small>
+  </div>
+</footer>
+
+<script>
+/* ===== НАСТРОЙКА: ваш ник в Telegram (без @) ===== */
+var TELEGRAM = "marya_andreeva";
+
+(function () {
+  var tg = document.getElementById('tg');
+  var pick = document.getElementById('pick');
+  var base = TELEGRAM ? 'https://t.me/' + TELEGRAM : 'https://t.me/';
+  tg.href = base;
+
+  document.querySelectorAll('[data-name]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = b.getAttribute('data-name');
+      pick.hidden = false;
+      pick.textContent = 'Вы выбрали: ' + (n === 'все 7 ассистентов' ? n : 'ассистент ' + n);
+      if (TELEGRAM) tg.href = base + '?text=' + encodeURIComponent('Здравствуйте! Хочу ' + (n === 'все 7 ассистентов' ? n : 'ассистента ' + n));
+    });
+  });
+
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.remove('is-on'); });
+      c.classList.add('is-on');
+      var f = c.getAttribute('data-f');
+      document.querySelectorAll('.card').forEach(function (card) {
+        card.hidden = !(f === 'all' || card.getAttribute('data-tags').split(' ').indexOf(f) > -1);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
